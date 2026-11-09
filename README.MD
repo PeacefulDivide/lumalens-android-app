@@ -33,8 +33,11 @@ Experience the app live in action:
 
 ##  Key Technical Features
 
-* **True-Black Mesh Rendering (`MeshDrawable`):** Bypasses standard software opacity overlays by programmatically rendering a hardware-accelerated grid that switches off target organic light-emitting diodes (OLEDs) at the sub-pixel level.
-* **Dynamic Pixel Shifting:** Implements an automated background task loop that shifts the active matrix layout coordinates at configurable time intervals, distributing thermal and electrical wear evenly across the display panel.
+* **True-Black Mesh Rendering (`MeshDrawable`):** Instead of a translucent grey overlay, LumaLens draws an ordered-dither (8x8 Bayer) mesh of solid `#000000` pixels, with anti-aliasing and filtering disabled, so the switched-off pixels are truly black on OLED panels. At 100% the shader is bypassed for solid black.
+* **Two Filter Styles:** Choose between **Classic**, the original coarse mesh whose cells scale with screen density, and **Fine (1 pixel)**, where every cell is exactly one physical pixel so the intensity is the true fraction of pixels switched off. The Fine mesh stays easier to read at high intensities because the remaining lit pixels are spread evenly (at 94% exactly one pixel in every 4x4 block stays on). Classic is the default, so existing users keep the look they know.
+* **Intensity Ranges:** Free: up to 50% in either style. Pro: Classic up to 75%, Fine up to 94%. The limit is enforced in the service as well as the slider, so a stale saved value or an out-of-range broadcast cannot exceed it. The filter starts at 0% on a fresh install so users can explore the settings.
+* **Dynamic Pixel Shifting:** An automated handler loop shifts the mesh pattern by one physical pixel in a 4-step cycle at configurable intervals, spreading wear across the panel. The shift moves the shader's local matrix rather than the overlay view, so the overlay always covers the full screen and never leaves an uncovered edge column.
+* **Notification Controller:** Quick intensity buttons live in an ongoing notification. Changes made there are saved and synced back to the in-app slider, and the notification is re-posted if the user swipes it away (Android 14+ allows dismissing foreground-service notifications). Locked buttons on the free tier open the Pro upgrade prompt.
 * **System-Wide Accessibility Integration:** Operates cleanly as a foreground-bound `AccessibilityService`, ensuring persistent uptime and instantaneous responsiveness across all installed applications and launcher screens.
 * **Dual-App Ecosystem & Licensing Architecture:** Features a modular monetization split utilizing a lightweight, signature-verified "Pro Unlocker" companion app communicating securely via internal package validation and the Google Play Billing API.
 * **Zero-Overhead State Persistence:** Leverages asynchronous `SharedPreferences` caching and robust lifecycle management to ensure user preferences, intensity thresholds, and scheduling parameters survive cold application reboots seamlessly.
@@ -43,7 +46,8 @@ Experience the app live in action:
 
 ##  Engineering & Architecture Highlights
 
-* **Android 11+ Compatibility:** Solved complex window layout constraints by overriding traditional system-bar padding protocols, forcing custom accessibility window layers (`TYPE_ACCESSIBILITY_OVERLAY`) to accurately render behind 3-button navigation bars and display cutouts.
+* **Android 11+ Compatibility:** Solved complex window layout constraints by overriding traditional system-bar padding protocols: the accessibility overlay (`TYPE_ACCESSIBILITY_OVERLAY`) clears its fit-insets types and sides, uses `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` and is anchored top-start, so it covers 3-button navigation bars and display cutouts.
+* **Edge-to-Edge Ready:** Both activities opt in with `enableEdgeToEdge()` and handle insets for Android 15, deprecated status/navigation bar color APIs were removed from the themes, and the setup-complete screen sizes its card to its content so it lays out correctly on tablets.
 * **Optimized Event-Driven Lifecycle:** Built to adhere to strict battery-efficiency standards—avoiding heavy polling loops or background telemetry, and relying instead on reactive event handlers and lightweight `BroadcastReceiver` command pipelines.
 * **Production Security:** Hardened with custom R8/ProGuard obfuscation rules, custom signing configurations, and rigorous Google Play License Testing compliance.
 
