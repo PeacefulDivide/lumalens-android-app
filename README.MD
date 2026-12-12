@@ -7,18 +7,19 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" />
-  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Language" />
-  <img src="https://img.shields.io/badge/Architecture-AccessibilityService-blue?style=for-the-badge" alt="Architecture" />
+  <a href="https://play.google.com/store/apps/details?id=com.github.peacefuldivide.lumalens">
+    <img src="badges/google-play-badge.svg" height="55" alt="Get LumaLens on Google Play" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.github.peacefuldivide.lumalens">
-    <img src="https://img.shields.io/badge/Google_Play-LumaLens_(Free)-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="LumaLens Free on Google Play" />
-  </a>
-  <a href="https://play.google.com/store/apps/details?id=com.github.peacefuldivide.lumalens.pro">
-    <img src="https://img.shields.io/badge/Google_Play-LumaLens_Pro-Gold?style=for-the-badge&logo=google-play&logoColor=white" alt="LumaLens Pro on Google Play" />
-  </a>
+  <sub>Free download. Unlock higher intensities with <a href="https://play.google.com/store/apps/details?id=com.github.peacefuldivide.lumalens.pro"><strong>LumaLens Pro</strong></a>.</sub>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" />
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Language" />
+  <img src="https://img.shields.io/badge/Architecture-AccessibilityService-blue?style=for-the-badge" alt="Architecture" />
 </p>
 
 LumaLens is a production-grade Android utility engineered to protect AMOLED display panels against static image burn-in while drastically reducing eye strain in low-light environments. Utilizing a system-wide hardware overlay coupled with micro-pixel shifting, LumaLens optimizes display longevity without sacrificing system performance.
@@ -65,3 +66,7 @@ Experience the app live in action:
 ##  Developed By
 *[AltTab Technologies LLC](https://alttabtech.com)*  
 *Building performant, utility-driven Android software focused on hardware longevity and user privacy.*
+
+---
+
+*Google Play and the Google Play logo are trademarks of Google LLC. LumaLens is not affiliated with or endorsed by Google.*
